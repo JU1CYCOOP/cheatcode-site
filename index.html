@@ -56,19 +56,10 @@ header.top { display: flex; align-items: center; justify-content: space-between;
 @media (max-width: 560px) { .mark { font-size: 17px; } .top.dl .links { display: none; } .links { gap: 16px; font-size: 14px; } .top .long { display: none; } .top .pill { padding: 10px 16px; font-size: 14px; } }
 
 .pill.away { opacity: 0; transform: translateY(-6px); visibility: hidden; pointer-events: none; }
-.pill { transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s; font-size: 16px; font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 999px; color: var(--ink); white-space: nowrap; }
-.btn { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 19px; text-decoration: none; padding: 20px 36px; border-radius: 999px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-/* Apple Liquid Glass (iOS 26): a capsule of tinted glass, blurred backdrop, a bright rim on top, a sheen across the upper half */
-.btn, .pill { position: relative; isolation: isolate; overflow: hidden;
-  background: linear-gradient(180deg, rgba(160,242,170,0.86) 0%, rgba(124,227,139,0.80) 55%, rgba(104,212,121,0.86) 100%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(255,255,255,0.55);
-  box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -1.5px 2px rgba(20,90,40,0.18), inset 0 0 12px rgba(255,255,255,0.25), 0 10px 28px rgba(35,135,63,0.28); }
-.btn::before, .pill::before { content: ""; position: absolute; z-index: -1; left: 6%; right: 6%; top: 1px; height: 48%; border-radius: 999px 999px 40% 40% / 999px 999px 100% 100%;
-  background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.08)); pointer-events: none; }
+.pill { transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s; font-size: 16px; font-weight: 700; text-decoration: none; padding: 12px 22px; border-radius: 999px; background: var(--fat); color: var(--ink); box-shadow: 0 6px 18px rgba(35,135,63,0.25); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; gap: 10px; background: var(--fat); color: var(--ink); font-weight: 700; font-size: 19px; text-decoration: none; padding: 20px 36px; border-radius: 16px; box-shadow: 0 10px 28px rgba(35,135,63,0.28); transition: transform 0.2s ease; }
 .btn:hover { transform: translateY(-2px); }
-.btn:active, .pill:active { transform: scale(0.97); box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.9), inset 0 -1px 2px rgba(20,90,40,0.2), 0 4px 14px rgba(35,135,63,0.25); }
-.btn.light { box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -1.5px 2px rgba(20,90,40,0.18), inset 0 0 12px rgba(255,255,255,0.25), 0 10px 30px rgba(124,227,139,0.35); }
+.btn.light { background: var(--fat); color: var(--ink); box-shadow: 0 10px 30px rgba(124,227,139,0.35); }
 .btn svg { flex: none; }
 
 /* Opener */
