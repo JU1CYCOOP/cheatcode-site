@@ -260,6 +260,17 @@ footer { padding: 26px 0 48px; color: var(--soft); font-size: 14px; display: fle
   .belt { overflow-x: auto; }
   html { scroll-behavior: auto; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  /* Headlines rise in word by word (SplitText idea, plain JS; words never break, 6 Dec 2026). */
+  .js .split.rv, .js .split.rv.in { opacity: 1; transform: none; }
+  .js .split .w { display: inline-block; opacity: 0; transform: translateY(0.45em); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--wi, 0) * 0.07s); }
+  .js .split.in .w { opacity: 1; transform: none; }
+  .btn, .pill { transition: transform 0.2s ease, translate 0.35s cubic-bezier(.2,.8,.2,1), scale 0.12s ease, opacity 0.25s ease, visibility 0.25s; }
+  .btn:active, .pill:active { scale: 0.96; }
+}
+html.lenis, html.lenis body { height: auto; }
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
 </style>
 </head>
 <body>
@@ -565,5 +576,45 @@ footer { padding: 26px 0 48px; color: var(--soft); font-size: 14px; display: fle
 </script>
 <script>/* App Store campaign tag: App Store Connect counts downloads per source (ct). Nothing is stored about the person. */
 (function(){try{var q=new URLSearchParams(location.search),k='cc_ct',c=q.get('utm_source');if(c){c=(c+(q.get('utm_campaign')?'_'+q.get('utm_campaign'):'')).replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);sessionStorage.setItem(k,c);}c=sessionStorage.getItem(k)||'site';document.querySelectorAll('a[href*="apps.apple.com/app/id6832425448"]').forEach(function(a){a.href='https://apps.apple.com/app/apple-store/id6832425448?pt=129764972&ct='+encodeURIComponent(c)+'&mt=8';});}catch(e){}})();</script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<script>
+// Motion, 6 Dec 2026 (same set as the Pocket Era site): word-by-word headlines everywhere; on computers with a mouse
+// or trackpad only, Lenis smooth scroll and download buttons that pull gently toward the cursor. Phones keep native
+// scrolling. Off for people who ask for less motion. To drop the smooth scroll alone, remove the lenis.min.js loader.
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var heads = document.querySelectorAll('h1, main h2');
+  heads.forEach(function (h) {
+    var n = 0;
+    (function walk(node) {
+      [].slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var f = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { f.appendChild(document.createTextNode(part)); return; }
+            var w = document.createElement('span'); w.className = 'w'; w.textContent = part; w.style.setProperty('--wi', n++); f.appendChild(w);
+          });
+          node.replaceChild(f, c);
+        } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+      });
+    })(h);
+    h.classList.add('split');
+  });
+  var io = new IntersectionObserver(function (e) { e.forEach(function (it) { if (it.isIntersecting) { it.target.classList.add('in'); io.unobserve(it.target); } }); }, { threshold: 0.3 });
+  requestAnimationFrame(function () { heads.forEach(function (h) { io.observe(h); }); });
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('.btn, .pill').forEach(function (b) {
+    b.addEventListener('pointermove', function (ev) {
+      var r = b.getBoundingClientRect(), x = (ev.clientX - r.left - r.width / 2) / r.width, y = (ev.clientY - r.top - r.height / 2) / r.height;
+      b.style.translate = (x * 14).toFixed(1) + 'px ' + (y * 10).toFixed(1) + 'px';
+    });
+    b.addEventListener('pointerleave', function () { b.style.translate = ''; });
+  });
+  var s = document.createElement('script'); s.src = 'lenis.min.js'; s.defer = true;
+  s.onload = function () { if (window.Lenis) new Lenis({ autoRaf: true, anchors: { offset: -70 }, lerp: 0.12 }); };
+  document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>
